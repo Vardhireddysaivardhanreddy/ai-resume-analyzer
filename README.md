@@ -1,5 +1,7 @@
 # 🧠 AI Resume Analyzer & Job Matcher
 
+🚀 **Live Demo:** [https://vardhireddysaivardhanreddy.github.io/ai-resume-analyzer/](https://vardhireddysaivardhanreddy.github.io/ai-resume-analyzer/)
+
 An AI-powered resume analysis tool that uses NLP algorithms to match your resume against job descriptions. Get instant insights on keyword matches, skill gaps, and ATS compatibility — all running client-side in your browser.
 
 ![AI Resume Analyzer](https://img.shields.io/badge/AI-Resume%20Analyzer-8b5cf6?style=for-the-badge&logo=react)
