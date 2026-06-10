@@ -1,0 +1,290 @@
+/**
+ * keywords.js — Curated tech keyword database with categorization
+ * Used for intelligent keyword extraction and classification
+ */
+
+export const KEYWORD_CATEGORIES = {
+  PROGRAMMING_LANGUAGES: 'Programming Languages',
+  FRONTEND: 'Frontend',
+  BACKEND: 'Backend & Frameworks',
+  DATABASES: 'Databases',
+  CLOUD_DEVOPS: 'Cloud & DevOps',
+  TOOLS: 'Tools & Platforms',
+  AI_ML: 'AI & Machine Learning',
+  SOFT_SKILLS: 'Soft Skills',
+  METHODOLOGIES: 'Methodologies',
+  TESTING: 'Testing',
+  ARCHITECTURE: 'Architecture & Concepts',
+};
+
+// Weight multiplier for each category (higher = more important in scoring)
+export const CATEGORY_WEIGHTS = {
+  [KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES]: 1.5,
+  [KEYWORD_CATEGORIES.FRONTEND]: 1.3,
+  [KEYWORD_CATEGORIES.BACKEND]: 1.4,
+  [KEYWORD_CATEGORIES.DATABASES]: 1.3,
+  [KEYWORD_CATEGORIES.CLOUD_DEVOPS]: 1.4,
+  [KEYWORD_CATEGORIES.TOOLS]: 1.0,
+  [KEYWORD_CATEGORIES.AI_ML]: 1.5,
+  [KEYWORD_CATEGORIES.SOFT_SKILLS]: 0.7,
+  [KEYWORD_CATEGORIES.METHODOLOGIES]: 0.9,
+  [KEYWORD_CATEGORIES.TESTING]: 1.1,
+  [KEYWORD_CATEGORIES.ARCHITECTURE]: 1.2,
+};
+
+/**
+ * Master keyword database — each entry maps a canonical keyword
+ * to its category and possible aliases/variations
+ */
+export const KEYWORD_DATABASE = {
+  // ─── Programming Languages ─────────────────────────────────
+  'java':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['core java', 'java se', 'java ee', 'j2ee', 'java 8', 'java 11', 'java 17', 'java 21'] },
+  'python':           { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['python3', 'python 3'] },
+  'javascript':       { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['js', 'es6', 'es6+', 'ecmascript', 'vanilla js'] },
+  'typescript':       { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['ts'] },
+  'c++':              { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['cpp', 'c plus plus'] },
+  'c#':               { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['csharp', 'c sharp'] },
+  'c':                { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'go':               { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['golang'] },
+  'rust':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'kotlin':           { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'swift':            { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'php':              { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'ruby':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'scala':            { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'r':                { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['r language', 'r programming'] },
+  'sql':              { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['structured query language'] },
+  'html':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['html5'] },
+  'css':              { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['css3', 'cascading style sheets'] },
+  'bash':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['shell', 'shell scripting'] },
+  'dart':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'lua':              { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'perl':             { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'groovy':           { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: [] },
+  'objective-c':      { category: KEYWORD_CATEGORIES.PROGRAMMING_LANGUAGES, aliases: ['objc'] },
+
+  // ─── Frontend ──────────────────────────────────────────────
+  'react':            { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['react js', 'reactjs', 'react.js'] },
+  'angular':          { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['angularjs', 'angular js'] },
+  'vue':              { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['vue js', 'vuejs', 'vue.js'] },
+  'next.js':          { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['nextjs', 'next js'] },
+  'nuxt':             { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['nuxt.js', 'nuxtjs'] },
+  'svelte':           { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['sveltekit'] },
+  'redux':            { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['redux toolkit', 'rtk'] },
+  'tailwind':         { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['tailwindcss', 'tailwind css'] },
+  'bootstrap':        { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+  'material ui':      { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['mui', 'material-ui'] },
+  'sass':             { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['scss'] },
+  'webpack':          { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+  'vite':             { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+  'jquery':           { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+  'responsive design': { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['responsive', 'mobile-first', 'mobile first'] },
+  'flutter':          { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+  'react native':     { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+  'pwa':              { category: KEYWORD_CATEGORIES.FRONTEND, aliases: ['progressive web app'] },
+  'storybook':        { category: KEYWORD_CATEGORIES.FRONTEND, aliases: [] },
+
+  // ─── Backend & Frameworks ──────────────────────────────────
+  'spring boot':      { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['springboot', 'spring-boot'] },
+  'spring':           { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['spring framework', 'spring mvc'] },
+  'spring data jpa':  { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['spring jpa'] },
+  'hibernate':        { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['hibernate orm'] },
+  'node.js':          { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['nodejs', 'node js', 'node'] },
+  'express':          { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['express.js', 'expressjs'] },
+  'django':           { category: KEYWORD_CATEGORIES.BACKEND, aliases: [] },
+  'flask':            { category: KEYWORD_CATEGORIES.BACKEND, aliases: [] },
+  'fastapi':          { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['fast api'] },
+  '.net':             { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['dotnet', 'asp.net', 'asp net'] },
+  'rest api':         { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['rest apis', 'restful', 'restful api', 'restful apis', 'rest'] },
+  'graphql':          { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['graph ql'] },
+  'grpc':             { category: KEYWORD_CATEGORIES.BACKEND, aliases: [] },
+  'microservices':    { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['micro services', 'microservice'] },
+  'kafka':            { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['apache kafka'] },
+  'rabbitmq':         { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['rabbit mq'] },
+  'websocket':        { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['websockets', 'web socket'] },
+  'oauth':            { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['oauth2', 'oauth 2.0'] },
+  'jwt':              { category: KEYWORD_CATEGORIES.BACKEND, aliases: ['json web token'] },
+  'maven':            { category: KEYWORD_CATEGORIES.BACKEND, aliases: [] },
+  'gradle':           { category: KEYWORD_CATEGORIES.BACKEND, aliases: [] },
+  'jdbc':             { category: KEYWORD_CATEGORIES.BACKEND, aliases: [] },
+
+  // ─── Databases ─────────────────────────────────────────────
+  'mysql':            { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['my sql'] },
+  'postgresql':       { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['postgres', 'psql'] },
+  'mongodb':          { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['mongo', 'mongo db'] },
+  'redis':            { category: KEYWORD_CATEGORIES.DATABASES, aliases: [] },
+  'elasticsearch':    { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['elastic search', 'elastic'] },
+  'dynamodb':         { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['dynamo db'] },
+  'cassandra':        { category: KEYWORD_CATEGORIES.DATABASES, aliases: [] },
+  'oracle':           { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['oracle db'] },
+  'sqlite':           { category: KEYWORD_CATEGORIES.DATABASES, aliases: [] },
+  'firebase':         { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['firestore'] },
+  'supabase':         { category: KEYWORD_CATEGORIES.DATABASES, aliases: [] },
+  'sql server':       { category: KEYWORD_CATEGORIES.DATABASES, aliases: ['mssql', 'ms sql'] },
+  'neo4j':            { category: KEYWORD_CATEGORIES.DATABASES, aliases: [] },
+
+  // ─── Cloud & DevOps ────────────────────────────────────────
+  'aws':              { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['amazon web services'] },
+  'azure':            { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['microsoft azure'] },
+  'gcp':              { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['google cloud', 'google cloud platform'] },
+  'docker':           { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'kubernetes':       { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['k8s'] },
+  'terraform':        { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'jenkins':          { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'ci/cd':            { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['cicd', 'ci cd', 'continuous integration', 'continuous deployment', 'continuous delivery'] },
+  'github actions':   { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'ansible':          { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'nginx':            { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'linux':            { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['unix'] },
+  'aws lambda':       { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['lambda'] },
+  's3':               { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['aws s3'] },
+  'ec2':              { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: ['aws ec2'] },
+  'cloudformation':   { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'heroku':           { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'vercel':           { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+  'netlify':          { category: KEYWORD_CATEGORIES.CLOUD_DEVOPS, aliases: [] },
+
+  // ─── Tools & Platforms ─────────────────────────────────────
+  'git':              { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'github':           { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'gitlab':           { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'bitbucket':        { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'jira':             { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'confluence':       { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'postman':          { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'swagger':          { category: KEYWORD_CATEGORIES.TOOLS, aliases: ['openapi'] },
+  'vs code':          { category: KEYWORD_CATEGORIES.TOOLS, aliases: ['vscode', 'visual studio code'] },
+  'intellij':         { category: KEYWORD_CATEGORIES.TOOLS, aliases: ['intellij idea'] },
+  'eclipse':          { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'figma':            { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'npm':              { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'yarn':             { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'slack':            { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'trello':           { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+  'notion':           { category: KEYWORD_CATEGORIES.TOOLS, aliases: [] },
+
+  // ─── AI & Machine Learning ─────────────────────────────────
+  'machine learning':  { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['ml'] },
+  'deep learning':     { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['dl'] },
+  'tensorflow':        { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['tf'] },
+  'pytorch':           { category: KEYWORD_CATEGORIES.AI_ML, aliases: [] },
+  'nlp':               { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['natural language processing'] },
+  'computer vision':   { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['cv'] },
+  'openai':            { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['gpt', 'chatgpt', 'gpt-4'] },
+  'langchain':         { category: KEYWORD_CATEGORIES.AI_ML, aliases: [] },
+  'llm':               { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['large language model', 'large language models'] },
+  'hugging face':      { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['huggingface'] },
+  'scikit-learn':      { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['sklearn'] },
+  'pandas':            { category: KEYWORD_CATEGORIES.AI_ML, aliases: [] },
+  'numpy':             { category: KEYWORD_CATEGORIES.AI_ML, aliases: [] },
+  'data science':      { category: KEYWORD_CATEGORIES.AI_ML, aliases: [] },
+  'neural network':    { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['neural networks'] },
+  'generative ai':     { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['gen ai', 'genai'] },
+  'prompt engineering': { category: KEYWORD_CATEGORIES.AI_ML, aliases: [] },
+  'rag':               { category: KEYWORD_CATEGORIES.AI_ML, aliases: ['retrieval augmented generation'] },
+
+  // ─── Soft Skills ───────────────────────────────────────────
+  'leadership':         { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['lead', 'team lead'] },
+  'communication':      { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: [] },
+  'teamwork':           { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['collaboration', 'team player', 'cross-functional'] },
+  'problem solving':    { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['problem-solving', 'analytical'] },
+  'time management':    { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: [] },
+  'adaptability':       { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['flexible', 'fast learner'] },
+  'mentoring':          { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['mentor', 'coaching'] },
+  'presentation':       { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['public speaking'] },
+  'critical thinking':  { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: [] },
+  'attention to detail': { category: KEYWORD_CATEGORIES.SOFT_SKILLS, aliases: ['detail-oriented'] },
+
+  // ─── Methodologies ─────────────────────────────────────────
+  'agile':             { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: ['agile methodology'] },
+  'scrum':             { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: [] },
+  'kanban':            { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: [] },
+  'waterfall':         { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: [] },
+  'sdlc':              { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: ['software development lifecycle', 'software development life cycle'] },
+  'devops':            { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: [] },
+  'tdd':               { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: ['test driven development', 'test-driven development'] },
+  'bdd':               { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: ['behavior driven development'] },
+  'pair programming':  { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: [] },
+  'code review':       { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: ['code reviews', 'peer review'] },
+  'design patterns':   { category: KEYWORD_CATEGORIES.METHODOLOGIES, aliases: [] },
+
+  // ─── Testing ───────────────────────────────────────────────
+  'junit':             { category: KEYWORD_CATEGORIES.TESTING, aliases: [] },
+  'jest':              { category: KEYWORD_CATEGORIES.TESTING, aliases: [] },
+  'selenium':          { category: KEYWORD_CATEGORIES.TESTING, aliases: [] },
+  'cypress':           { category: KEYWORD_CATEGORIES.TESTING, aliases: [] },
+  'playwright':        { category: KEYWORD_CATEGORIES.TESTING, aliases: [] },
+  'unit testing':      { category: KEYWORD_CATEGORIES.TESTING, aliases: ['unit tests', 'unit test'] },
+  'integration testing': { category: KEYWORD_CATEGORIES.TESTING, aliases: ['integration tests'] },
+  'e2e testing':       { category: KEYWORD_CATEGORIES.TESTING, aliases: ['end to end', 'end-to-end'] },
+  'mockito':           { category: KEYWORD_CATEGORIES.TESTING, aliases: [] },
+  'testing library':   { category: KEYWORD_CATEGORIES.TESTING, aliases: ['react testing library'] },
+  'sonarqube':         { category: KEYWORD_CATEGORIES.TESTING, aliases: ['sonar'] },
+
+  // ─── Architecture & Concepts ───────────────────────────────
+  'oop':               { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['object oriented', 'object-oriented programming'] },
+  'mvc':               { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['model view controller', 'mvc architecture'] },
+  'solid':             { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['solid principles'] },
+  'clean architecture': { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: [] },
+  'ddd':               { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['domain driven design'] },
+  'event driven':      { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['event-driven'] },
+  'serverless':        { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: [] },
+  'api design':        { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: [] },
+  'data structures':   { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: [] },
+  'algorithms':        { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: [] },
+  'system design':     { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: [] },
+  'scalability':       { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['scalable'] },
+  'performance':       { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['optimization', 'high performance'] },
+  'security':          { category: KEYWORD_CATEGORIES.ARCHITECTURE, aliases: ['cybersecurity', 'application security'] },
+};
+
+/**
+ * ACTION VERBS — used to evaluate resume strength
+ */
+export const STRONG_ACTION_VERBS = [
+  'engineered', 'architected', 'developed', 'built', 'designed', 'implemented',
+  'optimized', 'automated', 'deployed', 'integrated', 'migrated', 'refactored',
+  'scaled', 'streamlined', 'spearheaded', 'led', 'mentored', 'reduced',
+  'increased', 'improved', 'delivered', 'launched', 'created', 'established',
+  'pioneered', 'orchestrated', 'configured', 'containerized', 'tested',
+  'debugged', 'resolved', 'analyzed', 'transformed', 'modernized',
+];
+
+/**
+ * RESUME SECTION KEYWORDS — for detecting sections
+ */
+export const SECTION_INDICATORS = {
+  summary: ['summary', 'objective', 'profile', 'about', 'professional summary'],
+  experience: ['experience', 'work experience', 'employment', 'work history'],
+  education: ['education', 'academic', 'degree', 'university', 'college'],
+  skills: ['skills', 'technical skills', 'technologies', 'competencies', 'proficiencies'],
+  projects: ['projects', 'personal projects', 'side projects', 'portfolio'],
+  certifications: ['certifications', 'certificates', 'credentials', 'licenses'],
+};
+
+/**
+ * STOP WORDS — filtered out during keyword extraction
+ */
+export const STOP_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for',
+  'of', 'with', 'by', 'from', 'as', 'is', 'was', 'are', 'were', 'been',
+  'be', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would',
+  'could', 'should', 'may', 'might', 'shall', 'can', 'need', 'must',
+  'that', 'this', 'these', 'those', 'it', 'its', 'i', 'we', 'you',
+  'he', 'she', 'they', 'me', 'him', 'her', 'us', 'them', 'my', 'our',
+  'your', 'his', 'their', 'what', 'which', 'who', 'whom', 'when',
+  'where', 'why', 'how', 'all', 'each', 'every', 'both', 'few', 'more',
+  'most', 'other', 'some', 'such', 'no', 'nor', 'not', 'only', 'own',
+  'same', 'so', 'than', 'too', 'very', 'just', 'about', 'above',
+  'after', 'again', 'also', 'am', 'any', 'because', 'before', 'being',
+  'below', 'between', 'both', 'during', 'etc', 'get', 'here', 'if',
+  'into', 'like', 'new', 'now', 'over', 'per', 'then', 'there',
+  'through', 'under', 'up', 'using', 'via', 'well', 'while',
+  'able', 'across', 'along', 'already', 'among', 'based', 'within',
+  'without', 'including', 'looking', 'working', 'strong', 'plus',
+  'experience', 'years', 'year', 'role', 'position', 'job', 'work',
+  'company', 'team', 'required', 'requirements', 'preferred', 'skills',
+  'knowledge', 'understanding', 'familiarity', 'proficiency', 'expertise',
+  'minimum', 'qualifications', 'responsibilities', 'duties', 'must',
+  'ideal', 'candidate', 'apply', 'equal', 'opportunity', 'employer',
+]);
